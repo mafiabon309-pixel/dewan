@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Stamp Paper & Services | Professional Document Solutions</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0f172a;
+            color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        header .logo span {
+            color: #fff;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #cbd5e1;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #0f172a;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: left;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #38bdf8;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+            color: #0f172a;
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .order-form-container {
+            background: #fff;
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .order-form-container h3 {
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .radio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+        }
+
+        .radio-card {
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .radio-card input {
+            display: none;
+        }
+
+        .radio-card.active {
+            border-color: #25d366;
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            border-color: #38bdf8;
+        }
+
+        .file-upload-box {
+            border: 2px dashed #cbd5e1;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+        .file-upload-box:hover {
+            border-color: #38bdf8;
+        }
+
+        .file-list {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #0284c7;
+            text-align: left;
+        }
+
+        .submit-btn {
+            background: #94a3b8; /* Halka / Disabled look initially */
+            color: #fff;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: not-allowed;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .submit-btn.active-btn {
+            background: #25d366; /* Active Green WhatsApp style */
+            cursor: pointer;
+        }
+        
+        .submit-btn.active-btn:hover {
+            background: #1ebe5d;
+        }
+
+        footer {
+            background: #020617;
+            color: #64748b;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">E-Stamp<span>Services</span></div>
+        <nav>
+            <a href="#" onclick="showSection('home')">Home</a>
+            <a href="#services">Services</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Fast & Reliable Digital Services</h1>
+        <p>E-Stamp Paper, Document Preparation aur Solar Solutions ke liye apna order yahan submit karein.</p>
+    </section>
+
+    <!-- Services Selection Cards -->
+    <section class="services" id="services">
+        <h2>Hamari Services Select Karein</h2>
+        <div class="service-grid">
+            <div class="service-card" onclick="openForm('estamp')">
+                <i class="fa-solid fa-file-shield"></i>
+                <h3>E-Stamp Paper Processing</h3>
+                <p>Judicial aur Non-Judicial E-Stamp Papers apni marzi ki kimat ke mutabiq banwayein.</p>
+            </div>
+            <div class="service-card" onclick="openForm('document')">
+                <i class="fa-solid fa-file-pen"></i>
+                <h3>Document Preparation</h3>
+                <p>Agreement, Affidavits, Deed writings aur custom tehrir ke sath documents tayyar karwayein.</p>
+            </div>
+            <div class="service-card" onclick="openForm('solar')">
+                <i class="fa-solid fa-solar-panel"></i>
+                <h3>Solar Power Solutions</h3>
+                <p>Commercial aur residential areas ke liye solar system ki tafseel likh kar bhejein.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. E-Stamp Form Section -->
+    <div id="form-estamp" class="order-form-container">
+        <h3>E-Stamp Paper Order Form</h3>
+        <div class="form-group">
+            <label>E-Stamp Paper ki Kimat Select Karein:</label>
+            <div class="radio-grid">
+                <label class="radio-card" onclick="selectStamp(this, 'Rs. 100')">Rs. 100 <input type="radio" name="stamp_price" value="100"></label>
+                <label class="radio-card" onclick="selectStamp(this, 'Rs. 300')">Rs. 300 <input type="radio" name="stamp_price" value="300"></label>
+                <label class="radio-card" onclick="selectStamp(this, 'Rs. 500')">Rs. 500 <input type="radio" name="stamp_price" value="500"></label>
+                <label class="radio-card" onclick="selectStamp(this, 'Rs. 1200')">Rs. 1200 <input type="radio" name="stamp_price" value="1200"></label>
+                <label class="radio-card" onclick="selectStamp(this, 'Other')">Other <input type="radio" name="stamp_price" value="other"></label>
+            </div>
+        </div>
+
+        <div class="form-group" id="other-stamp-box" style="display: none;">
+            <label>Apni Marzi ki Kimat Likhein:</label>
+            <input type="text" id="custom_stamp_amount" placeholder="Misal taur par: Rs. 2500" oninput="checkFormValid()">
+        </div>
+
+        <button type="button" id="btn-estamp" class="submit-btn" onclick="sendToWhatsApp('estamp')">WhatsApp Par Order Bhejein</button>
+    </div>
+
+    <!-- 2. Document Preparation Form Section -->
+    <div id="form-document" class="order-form-container">
+        <h3>Document Preparation Form</h3>
+        <div class="form-group">
+            <label>Tehrir (Document Type) Select Karein:</label>
+            <select id="doc_type" onchange="checkFormValid()">
+                <option value="">-- Service Select Karein --</option>
+                <option value="Agreement">Agreement (Muahda)</option>
+                <option value="Affidavit">Affidavit (Hafiya Bayan)</option>
+                <option value="Rent Deed">Rent Deed (Kiraya Nama)</option>
+                <option value="Other">Other (Apni marzi ki tehrir)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Apni Tafseel ya Marzi ki Tehrir Likhein:</label>
+            <textarea id="doc_custom_text" rows="4" placeholder="Yahan tafseel likhein ke aapko kya tayyar karwana hai..." oninput="checkFormValid()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Pictures ya Files Upload Karein (Jitni marzi karein):</label>
+            <div class="file-upload-box" onclick="document.getElementById('doc_files').click()">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2rem; color: #38bdf8;"></i>
+                <p>Files select karne ke liye yahan click karein</p>
+                <input type="file" id="doc_files" multiple style="display: none;" onchange="displayFileNames()">
+            </div>
+            <div id="file-names-list" class="file-list"></div>
+        </div>
+
+        <button type="button" id="btn-document" class="submit-btn" onclick="sendToWhatsApp('document')">WhatsApp Par Order Bhejein</button>
+    </div>
+
+    <!-- 3. Solar Form Section -->
+    <div id="form-solar" class="order-form-container">
+        <h3>Solar Power System Service Form</h3>
+        <div class="form-group">
+            <label>Apne Kam ki Tafseel Likhein (Load, Kw, ya Location):</label>
+            <textarea id="solar_text" rows="4" placeholder="Misal taur par: Mujhe 5kW ka solar system ghar ke liye lagwana hai..." oninput="checkFormValid()"></textarea>
+        </div>
+
+        <button type="button" id="btn-solar" class="submit-btn" onclick="sendToWhatsApp('solar')">WhatsApp Par Order Bhejein</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 E-Stamp & Services. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        let selectedServiceType = '';
+        let chosenStampValue = '';
+
+        function openForm(type) {
+            // Hide all forms first
+            document.getElementById('form-estamp').style.display = 'none';
+            document.getElementById('form-document').style.display = 'none';
+            document.getElementById('form-solar').style.display = 'none';
+
+            // Show selected form and scroll down smoothly
+            selectedServiceType = type;
+            let targetForm = document.getElementById('form-' + type);
+            targetForm.style.display = 'block';
+            targetForm.scrollIntoView({ behavior: 'smooth' });
+            
+            checkFormValid();
+        }
+
+        function selectStamp(element, val) {
+            let cards = document.querySelectorAll('.radio-card');
+            cards.forEach(c => c.classList.remove('active'));
+
+            element.classList.add('active');
+            
+            let radio = element.querySelector('input');
+            radio.checked = true;
+            chosenStampValue = val;
+
+            let otherBox = document.getElementById('other-stamp-box');
+            if(val === 'Other') {
+                otherBox.style.display = 'block';
+            } else {
+                otherBox.style.display = 'none';
+                document.getElementById('custom_stamp_amount').value = '';
+            }
+            checkFormValid();
+        }
+
+        function displayFileNames() {
+            let input = document.getElementById('doc_files');
+            let listContainer = document.getElementById('file-names-list');
+            listContainer.innerHTML = '';
+
+            if (input.files.length > 0) {
+                let text = "<b>Uploaded Files:</b><ul>";
+                for (let i = 0; i < input.files.length; i++) {
+                    text += `<li>${input.files[i].name}</li>`;
+                }
+                text += "</ul>";
+                listContainer.innerHTML = text;
+            }
+            checkFormValid();
+        }
+
+        function checkFormValid() {
+            let btn = document.getElementById('btn-' + selectedServiceType);
+            if (!btn) return;
+
+            let isValid = false;
+
+            if (selectedServiceType === 'estamp') {
+                if (chosenStampValue && chosenStampValue !== 'Other') {
+                    isValid = true;
+                } else if (chosenStampValue === 'Other' && document.getElementById('custom_stamp_amount').value.trim() !== '') {
+                    isValid = true;
+                }
+            } else if (selectedServiceType === 'document') {
+                let docType = document.getElementById('doc_type').value;
+                let docText = document.getElementById('doc_custom_text').value.trim();
+                let filesCount = document.getElementById('doc_files').files.length;
+                
+                if (docType !== '' || docText !== '' || filesCount > 0) {
+                    isValid = true;
+                }
+            } else if (selectedServiceType === 'solar') {
+                let solarText = document.getElementById('solar_text').value.trim();
+                if (solarText !== '') {
+                    isValid = true;
+                }
+            }
+
+            if (isValid) {
+                btn.classList.add('active-btn');
+            } else {
+                btn.classList.remove('active-btn');
+            }
+        }
+
+        function sendToWhatsApp(type) {
+            let ownerPhoneNumber = "923014661772"; 
+            let message = "";
+
+            if (type === 'estamp') {
+                let price = chosenStampValue === 'Other' ? document.getElementById('custom_stamp_amount').value : chosenStampValue;
+                message = `*New E-Stamp Order*%0A- Service: E-Stamp Paper%0A- Kimat: ${price}`;
+            } 
+            else if (type === 'document') {
+                let docType = document.getElementById('doc_type').value;
+                let customText = document.getElementById('doc_custom_text').value;
+                let fileInput = document.getElementById('doc_files');
+                let fileNames = "";
+                
+                if(fileInput.files.length > 0) {
+                    for(let i=0; i<fileInput.files.length; i++) {
+                        fileNames += fileInput.files.name + ", ";
+                    }
+                } else {
+                    fileNames = "Koi file upload nahi ki";
+                }
+
+                message = `*New Document Preparation Order*%0A- Type: ${docType}%0A- Tafseel: ${customText}%0A- Files Attached: ${fileNames}`;
+            } 
+            else if (type === 'solar') {
+                let solarText = document.getElementById('solar_text').value;
+                message = `*New Solar System Inquiry*%0A- Tafseel: ${solarText}`;
+            }
+
+            let whatsappURL = `https://wa.me/${ownerPhoneNumber}?text=${message}`;
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
